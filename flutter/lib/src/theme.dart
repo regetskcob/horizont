@@ -1,6 +1,6 @@
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'colors.dart';
 import 'horizont_theme.dart';
@@ -131,8 +131,9 @@ ThemeData buildHorizontTheme(
   final visualDensity = pointer
       ? VisualDensity.compact
       : VisualDensity.standard;
-  final fieldText = t(HzType.body)
-      .copyWith(height: HzType.data.line / HzType.body.size);
+  final fieldText = t(
+    HzType.body,
+  ).copyWith(height: HzType.data.line / HzType.body.size);
   final fieldIcons = BoxConstraints(minWidth: control, minHeight: control);
   final fieldDecoration = InputDecorationTheme(
     filled: true,

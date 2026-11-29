@@ -2,11 +2,11 @@
 library;
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:horizont/horizont.dart';
 import 'package:horizont/testing.dart';
 import 'package:horizont_example/showcase.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   setUpAll(loadHorizontFonts);

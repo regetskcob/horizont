@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:horizont/horizont.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// One screen built only from Horizont: header with Kennung, a strip of key
 /// figures, sections, rows with status, controls, the one primary action as
