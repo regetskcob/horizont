@@ -462,7 +462,7 @@ steht in ihrer `pubspec.yaml`.
 
 | App | Repository | Theme | Besonderes |
 | --- | --- | --- | --- |
-| KNX Monitor | `regetskcob/KNX-Monitor-Source` (`~/dev/knx-monitor/KNX-Monitor-Source`) | `lib/theme/` | Referenz (unten); Gastgeber Home Assistant im Add-on; Serienfarben der Diagramme in `theme/palette.dart` |
+| KNX Monitor | `regetskcob/KNX-Monitor-Source` (`~/dev/kalkar-it/knx-monitor/KNX-Monitor-Source`) | `lib/theme/` | Referenz (unten); Gastgeber Home Assistant im Add-on; Serienfarben der Diagramme in `theme/palette.dart` |
 | Jagdaufseher | `regetskcob/jagdaufseher` (`~/dev/jagdaufseher`) | `lib/theme/` | Karte mit gedämpfter Grundkarte, Reviergrenze im Akzent |
 | Panzergefecht | `regetskcob/wargame` (`~/dev/wargame`) | `lib/src/ui/theme.dart` | Gelände-Neutrale im Dunkeln, Mona Sans Display Expanded, TV (`lib/src/tv/`) und Watch; Spielwelt-Farben gehören dem Spiel |
 | Kalkar Kompakt | `Kalkar-IT-Solutions/kalkar-kompakt` | `lib/theme/` | Produkt `kalkarKompakt` (Backstein), iOS, Android und Web |
