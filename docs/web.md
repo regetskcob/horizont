@@ -5,8 +5,8 @@ Regeln stehen in [CLAUDE.md](../CLAUDE.md).
 
 ## Einbinden
 
-Alle Web-Oberflächen sind Hugo-Seiten (der Blog, die Landingpages von KNX
-Monitor und Panzergefecht, Jagdaufseher liegt im Blog unter
+Alle Web-Oberflächen sind Hugo-Seiten (der Blog, die Landingpages von Busclear
+und Panzergefecht, Jagdaufseher liegt im Blog unter
 `/jagdaufseher/`). Horizont kommt als Hugo-Modul:
 
 ```toml
@@ -211,7 +211,7 @@ kein Hamburger, keine Dropdowns.
   davon ist die Linie 2 px im Akzent nachgezogen. Bei reduzierter Bewegung
   bleibt das Zeichen links, nur die Linie wächst. Das Zeichen ist der
   einzige Knopf: es öffnet die Flurkarte und nennt beim Zeigen den Ort
-  (`place`, kurz: „regetskcob / Blog“, „KNX Monitor“).
+  (`place`, kurz: „regetskcob / Blog“, „Busclear“).
 - **Kapitelstriche.** Jedes Kapitel ein Strich an seiner echten Stelle, der
   Titel klein unter der Linie, der aktuelle dunkel und ganz; wo Kapitel eng
   liegen, nur die Nummer. Unter drei Kapiteln steht die Linie allein. Im
@@ -224,7 +224,7 @@ kein Hamburger, keine Dropdowns.
   nach dem Inhalt, die Furchen je Feld in eigenem Winkel; die Produkte
   hinter einem Feldweg. Das Feld, auf dem man ist, trägt Akzent und
   Zeichen. Daten in `tokens/flur.yaml`; eigene Zahlen gibt die Seite live
-  mit (`counts`). Ein Produkt mit eigener Domain (KNX Monitor) zeigt auf
+  mit (`counts`). Ein Produkt mit eigener Domain (Busclear) zeigt auf
   seinen Seiten seine eigene Gemarkung als Feldkarte, ohne die übrigen
   Seiten: `"map" "knx" "home" "knx" "projects" false`. Auf englischen
   Seiten gelten `name_en` und `note_en`.

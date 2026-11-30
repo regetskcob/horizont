@@ -62,14 +62,14 @@ genau das aus dem heutigen Stand; `--check` prüft nur die Kontraste.
 | Gemarkung | `regetskcob/gemarkung` | Heide, Wegweiser, Icons |
 | Landbote | `regetskcob/landbote` | Altrhein, Briefkasten, Icons |
 | Streuwerk | `regetskcob/streuwerk` | Pflaume, Saatsack, Icons |
-| KNX Monitor | `regetskcob/KNX-Monitor-Source` | Bus, Busklemme, `soft`, Icons |
+| Busclear | `regetskcob/KNX-Monitor-Source` | Bus, Busklemme, `soft`, Icons |
 | Jagdaufseher | `regetskcob/jagdaufseher` | Tanne, Kanzel, Icons |
 | Panzergefecht | `regetskcob/wargame` | Signalgelb, Panzer, Gelände (`neutralDark`), tvOS-Ebenen |
 | Kalkar Kompakt | `Kalkar-IT-Solutions/kalkar-kompakt` | Backstein, Rathaus, Icons |
 | Kalkar IT | `Kalkar-IT-Solutions/landing-page` | Prompt in Weidengrün (`color.mark.kalkar-it`) |
 
 Reihenfolge: erst Gemarkung und Landbote (beide jung, wenig Bezug), dann Streuwerk, zuletzt
-KNX Monitor als Referenz und die übrigen.
+Busclear als Referenz und die übrigen.
 
 ## 2. Die nächste Ebene der Gestaltung
 
