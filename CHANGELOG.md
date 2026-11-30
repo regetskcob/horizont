@@ -4,6 +4,23 @@ Jede Version gilt zugleich für Tokens (`tokens/horizont.json`), das
 Flutter-Paket (`flutter/pubspec.yaml`) und den Git-Tag. Apps und Seiten hängen
 an einem Tag; unter „Heben“ steht, was beim Wechsel zu tun ist.
 
+## 0.27.0
+
+### Geändert
+
+- **Flutter 3.50.1 und `material_ui`:** Das Paket baut mit Flutter 3.50.1 und importiert
+  `package:material_ui/material_ui.dart` und `package:cupertino_ui/cupertino_ui.dart` statt
+  `package:flutter/material.dart` und `cupertino.dart` (ab 3.50.1 veraltet). Typen wie
+  `ThemeData` oder `SnackBar` stammen damit aus `material_ui`.
+
+### Heben
+
+- **Alle Flutter-Apps:** Tag heben, CI auf Flutter 3.50.1, `material_ui` (und bei Bedarf
+  `cupertino_ui`) in die `pubspec.yaml`, alle Importe von `flutter/material.dart` und
+  `cupertino.dart` umstellen, Lokalisierungs-Delegates aus `material_ui` nehmen (Vorlage:
+  streuwerk `fa16c82`). Ohne Umstellung passen die Typen aus Horizont nicht mehr zu denen
+  der App.
+
 ## 0.26.2
 
 ### Geändert
