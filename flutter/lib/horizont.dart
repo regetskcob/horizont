@@ -1,4 +1,4 @@
-/// Horizont, the design system of regetskcob, Jagdaufseher, KNX Monitor and
+/// Horizont, the design system of regetskcob, Jagdaufseher, Busclear and
 /// Panzergefecht: minimalist like the fields of the Lower Rhine.
 ///
 /// Build the theme with [buildHorizontTheme] for light and dark, read it

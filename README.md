@@ -1,6 +1,6 @@
 # Horizont
 
-Das Designsystem von regetskcob und seinen Projekten Jagdaufseher, KNX Monitor,
+Das Designsystem von regetskcob und seinen Projekten Jagdaufseher, Busclear,
 Panzergefecht, Kalkar Kompakt, Gemarkung und Landbote. Leitbild: minimalistisch wie die
 niederrheinische Feldflur.
 
