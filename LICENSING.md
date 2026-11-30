@@ -24,7 +24,7 @@ Not covered by the MIT License:
      under the MIT License in their source form, icons/symbols/*.svg.
 
 2. Product marks and names. The marks, app icons and names of regetskcob,
-   Jagdaufseher, KNX Monitor, Panzergefecht, Kalkar IT Solutions and Kalkar
+   Jagdaufseher, Busclear, Panzergefecht, Kalkar IT Solutions and Kalkar
    Kompakt identify these products and are not licensed for other products.
    This covers the drawings in web/partials/mark.html and
    web/partials/app-icon.html, their sources in icons/svg/ and the exported
