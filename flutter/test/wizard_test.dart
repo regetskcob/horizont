@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:horizont/horizont.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A wizard of three steps; the second refuses until [allow] is set, the
 /// third creates something and [created] counts it.

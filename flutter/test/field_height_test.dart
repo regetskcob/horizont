@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:horizont/horizont.dart';
 import 'package:horizont/testing.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Every kind of field on [platform], one below the other, each with a key.
 Widget _fields(TargetPlatform platform) => MaterialApp(
