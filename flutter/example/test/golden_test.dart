@@ -71,7 +71,7 @@ void main() {
     });
   }
 
-  // KNX Monitor as the Home Assistant add-on in Ingress: the host's
+  // Busclear as the Home Assistant add-on in Ingress: the host's
   // neutrals, Horizont's accent, status, type and lines.
   for (final brightness in Brightness.values) {
     final name = 'knx_${brightness.name}_home_assistant';

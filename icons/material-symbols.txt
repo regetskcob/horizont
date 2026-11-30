@@ -82,7 +82,7 @@ diamond
 yard
 gate
 
-# KNX Monitor
+# Busclear
 bolt
 category
 terminal

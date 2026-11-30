@@ -29,7 +29,7 @@ class HorizontDestination {
 /// line) that hugs icon and word; the icon is 24 in `accentText`, the word
 /// semibold in `text`. On Android it replaces `NavigationBar`, on iOS it
 /// stands for the tab bar. The tint instead of the selection line is a
-/// decided exception (KNX Monitor): the line looked like a fault on device.
+/// decided exception (Busclear): the line looked like a fault on device.
 class HorizontTabBar extends StatelessWidget {
   /// Creates a tab bar.
   const HorizontTabBar({
