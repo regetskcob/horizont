@@ -1,7 +1,7 @@
 # Horizont – Hinweise für Claude
 
 Horizont ist das Designsystem von regetskcob (Blog) und den Projekten
-**Jagdaufseher**, **KNX Monitor**, **Panzergefecht**, **Kalkar Kompakt**, **Gemarkung** und **Landbote**. Dieses Repository ist
+**Jagdaufseher**, **Busclear** (früher KNX Monitor), **Panzergefecht**, **Kalkar Kompakt**, **Gemarkung** und **Landbote**. Dieses Repository ist
 die einzige Quelle: Tokens, Web-Schicht, Marken, Icons und die Dokumentation
 unter https://www.regetskcob.de/horizont/.
 
@@ -137,7 +137,7 @@ oder Seite schreiben.
   | --- | --- | --- | --- |
   | regetskcob | Tinte | #1B1C19 | #E7E7E0 |
   | Jagdaufseher | Tanne | #2F5D3A | #6CCB8A |
-  | KNX Monitor | Bus | #437F18 | #9BD45E |
+  | Busclear | Bus | #437F18 | #9BD45E |
   | Panzergefecht | Signalgelb | #8F6400 | #FFB300 |
   | Kalkar Kompakt | Backstein | #A2452C | #E8906F |
   | Gemarkung | Heide | #6A4A8E | #BFA2E4 |
@@ -145,7 +145,7 @@ oder Seite schreiben.
   | Streuwerk | Pflaume | #8A2E61 | #E39BBF |
 
 - **Gastgeber** (`color.host.<id>`, bisher `home-assistant`): Läuft ein
-  Produkt eingebettet, etwa das KNX-Monitor-Add-on in Home Assistants
+  Produkt eingebettet, etwa das Busclear-Add-on in Home Assistants
   Ingress, nimmt es die Neutralen des Gastgebers
   (`buildHorizontTheme(…, host: HorizontHost.homeAssistant)`). Akzent,
   Status, Schrift und Linien bleiben Horizont. Gastgeber gibt es nur in
@@ -213,7 +213,7 @@ oder Seite schreiben.
 | Gerät | Aufteilung |
 | --- | --- |
 | iPhone (kompakt) | Kopf mit Kennung und kleinem Titel, höchstens eine Kennzahlenleiste, Abschnitte mit Kennzeile, Tab-Bar mit 3 bis 5 Zielen. Die eine Hauptaktion als FAB mit Wort (alle Touch-Plattformen). |
-| iPad (mittel/erweitert) | Hauptaktion als FAB mit Wort. Seitenleiste statt Tab-Bar, Kennzahlen am Fuß der Seitenleiste, Inhalt in der Mitte, Inspektor rechts (quer). Ebenen und Werkzeuge sitzen auf einer Fläche mit Haarlinie. Ausnahme: wenige gleichrangige Ansichten eines Inhalts (KNX Monitor: Übersicht, Objekte, Live) bleiben unten als Tab-Bar, das Menü wird zur einklappbaren Seitenleiste (entschieden, siehe unten). |
+| iPad (mittel/erweitert) | Hauptaktion als FAB mit Wort. Seitenleiste statt Tab-Bar, Kennzahlen am Fuß der Seitenleiste, Inhalt in der Mitte, Inspektor rechts (quer). Ebenen und Werkzeuge sitzen auf einer Fläche mit Haarlinie. Ausnahme: wenige gleichrangige Ansichten eines Inhalts (Busclear: Übersicht, Objekte, Live) bleiben unten als Tab-Bar, das Menü wird zur einklappbaren Seitenleiste (entschieden, siehe unten). |
 | Mac (groß) | Werkzeugleiste 52 mit Umschalter, Suche und der Hauptaktion (kein FAB mit Zeiger), Seitenleiste 200 bis 240 mit Kennungen, Inhalt als Raster aus Karten (mindestens 240), Inspektor 300. Dichte Zeilen, Tastatur zuerst. |
 | Apple TV | Sicherer Rand 60/80, Schrift × 1,5 (`tv`). Titel mit Kennung, ein Regal aus großen Kacheln, unten Details und eine Aktion. Fokus: Kachel +6 % und Akzentring. HUD im Spiel nur in den Ecken, die Mitte bleibt frei. |
 | Apple Watch | Uhrzeit oben rechts, ein Wert groß in Mono, eine Aktion. Die Krone blättert. Fläche schwarz oder Gelände. |
@@ -227,7 +227,7 @@ Einrichtungen.
 
 - **Marke:** eine Linie auf dem unteren Drittel, darauf ein Gegenstand:
   Buche (regetskcob), Kanzel (Jagdaufseher), Busklemme rot/grau auf dem
-  grünen Buskabel (KNX Monitor), Panzer in Seitenansicht (Panzergefecht),
+  grünen Buskabel (Busclear), Panzer in Seitenansicht (Panzergefecht),
   das Rathaus Kalkar (Kalkar Kompakt), ein Wegweiser mit zwei Armen an
   der Weggabelung (Gemarkung), ein Briefkasten auf seinem Pfosten am
   Feldrand mit gehobener Fahne (Landbote).
@@ -292,7 +292,7 @@ hätten.
 Vom Nutzer entschieden (regetskcob/horizont#1). Nicht wieder aufmachen,
 ohne zu fragen:
 
-- **Zwei Grün bleiben.** Tanne für Jagdaufseher, Bus (Lime) für KNX Monitor.
+- **Zwei Grün bleiben.** Tanne für Jagdaufseher, Bus (Lime) für Busclear.
   Im Dunkeln trägt Jagdaufseher ein leuchtendes Grün (#6CCB8A, Text
   #7ED399), kein blasses Mint.
 - **Mona Sans** ist die Bedienschrift (SIL OFL 1.1, kostenlos, auch
@@ -303,13 +303,13 @@ ohne zu fragen:
   Kennung, der große iOS-Titel wird nicht genutzt.
 - **Gelände** ist als einzige Ausnahme freigegeben: Panzergefecht hat im
   Dunkeln eigene Neutrale.
-- **Tab-Bar mit Tönung statt Linie** (entschieden bei KNX Monitor): Die
+- **Tab-Bar mit Tönung statt Linie** (entschieden bei Busclear): Die
   2-px-Linie über dem gewählten Tab wirkte am Gerät wie ein Fehler. Das
   gewählte Ziel liegt auf `accent-tint` (Radius 6, keine Pille), die Tönung
   umschließt Icon und Wort und füllt nicht das ganze Feld. Icon 24 in
   `accent-text`, Wort halbfett in `text`.
-- **Hauptaktion als FAB auf Touch** (entschieden bei der Umstellung von KNX
-  Monitor, regetskcob/KNX-Monitor#23): Auf Telefon und Tablet steht die eine
+- **Hauptaktion als FAB auf Touch** (entschieden bei der Umstellung von Busclear,
+  regetskcob/KNX-Monitor#23): Auf Telefon und Tablet steht die eine
   Hauptaktion als schwebender Knopf, auf iOS wie auf Android. Oben in der
   Leiste neben Kennung, Titel und Symbolen war sie am iPhone kaum lesbar.
   Der FAB trägt sein Wort, auch am Telefon (entschieden am 16.11.2026 nach
@@ -321,11 +321,11 @@ ohne zu fragen:
   Dialoge und Sheets tragen damit dieselbe, kräftigere Linie wie Felder und
   Knöpfe; die eine Umrissfarbe bleibt.
 
-## Entscheidungen aus KNX Monitor (v0.6.0 und danach)
+## Entscheidungen aus Busclear (v0.6.0 und danach)
 
-KNX Monitor ist die erste App auf Horizont. Was der Nutzer dort am Gerät
+Busclear ist die erste App auf Horizont. Was der Nutzer dort am Gerät
 entschieden hat, gilt für alle folgenden Apps. Die Muster dazu mit Code
-stehen in [docs/flutter.md](docs/flutter.md), „Referenz: KNX Monitor“.
+stehen in [docs/flutter.md](docs/flutter.md), „Referenz: Busclear“.
 
 - **FAB neben einem Umschalter nur mit Symbol** (die Regel für den FAB steht
   oben unter „Hauptaktion als FAB auf Touch“; seit 0.15.0 trägt er sonst sein
@@ -370,7 +370,7 @@ stehen in [docs/flutter.md](docs/flutter.md), „Referenz: KNX Monitor“.
 
 ## Weiche Stufe (0.10.0, Vorgabe in Apps seit 0.13.0)
 
-Vom Nutzer entschieden beim Re-Design von KNX Monitor (2.11.2026), damals als Wahl je Produkt.
+Vom Nutzer entschieden beim Re-Design von Busclear (2.11.2026), damals als Wahl je Produkt.
 Am 11.11.2026 hat der Nutzer sie zur Vorgabe aller Apps gemacht: Busclear (früher KNX Monitor)
 wirkte damit ruhiger und weniger technisch als Landbote und Gemarkung. `buildHorizontTheme` baut
 sie ohne Angabe, `style: HorizontStyle.standard` die schärfere Form. Webseiten, Landingpages und
@@ -437,7 +437,7 @@ Vom Nutzer entschieden bei der Durchsicht vor v1.0 (28.10.2026):
   `HorizontPrimaryAction`, `HorizontSheetActions`,
   `showHorizontMessage`, der einklappbare `HorizontSectionHeader`,
   `HorizontEmptyHint` mit Status). Was nur eine App braucht (der
-  TV-Fokusrahmen von Panzergefecht, der Board-Kopf von KNX Monitor), bleibt
+  TV-Fokusrahmen von Panzergefecht, der Board-Kopf von Busclear), bleibt
   dort, bis eine zweite es braucht.
 
 ## Horizont 2.0: Leitplanken statt Produktentscheidungen
@@ -513,7 +513,7 @@ Nutzer entschieden, nicht von der Sitzung.
   `hz-kennung`, `hz-badge`, `hz-symbol`, `hz-facts`, `hz-karte`) zusammen, nie aus
   nachgebautem HTML. Die Mounts stehen in `docs/web.md`. Fehlt ein Baustein,
   kommt er hierher, nicht in die Seite.
-- **Wer Horizont nutzt:** die Apps KNX Monitor (`regetskcob/KNX-Monitor-Source`,
+- **Wer Horizont nutzt:** die Apps Busclear (`regetskcob/KNX-Monitor-Source`,
   App, Landingpage `site/` und Teaser `teaser/`), Jagdaufseher
   (`regetskcob/jagdaufseher`, App und Web; die Landingpage ist seit
   22.10.2026 offline und das Projekt nicht auf der Flurkarte), Panzergefecht
@@ -523,7 +523,7 @@ Nutzer entschieden, nicht von der Sitzung.
   (RSS-Reader, iOS, macOS und Android), dazu der Blog
   (`regetskcob/regetskcob.github.io`), die Seite von Kalkar IT
   (`Kalkar-IT-Solutions/landing-page`) und die Vorschau unter `/preview/`
-  (`regetskcob/preview`). KNX Monitor ist die Referenz für die anderen Apps.
+  (`regetskcob/preview`). Busclear ist die Referenz für die anderen Apps.
   Welchen Tag ein Projekt nutzt, steht nur dort (`ref:` in `pubspec.yaml`,
   `go.mod`), nicht hier: Versionsangaben in dieser Datei veralten. Ziel ist,
   dass alle Projekte am selben Tag hängen; ein neuer Tag wird in allen

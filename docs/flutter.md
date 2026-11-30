@@ -1,6 +1,6 @@
 # Horizont in Flutter
 
-Leitfaden für die Umstellung von Jagdaufseher, KNX Monitor und Panzergefecht.
+Leitfaden für die Umstellung von Jagdaufseher, Busclear und Panzergefecht.
 Die Regeln selbst stehen in [CLAUDE.md](../CLAUDE.md), die Werte in
 [tokens/horizont.json](../tokens/horizont.json).
 
@@ -147,7 +147,7 @@ Für die App selbst gilt:
 Bewusst anders als die Plattform, so entschieden in regetskcob/horizont#1:
 Mona Sans statt Systemschrift in der App-Oberfläche, die Kennung mit linkem
 Titel statt des großen iOS-Titels, die Auswahl als Linie statt als Pille.
-Dazu entschieden bei KNX Monitor: die Tab-Bar unten markiert das Ziel mit
+Dazu entschieden bei Busclear: die Tab-Bar unten markiert das Ziel mit
 einer Tönung (`accent-tint`) statt einer Linie, weil die Linie am Gerät wie
 ein Fehler wirkte; und die Hauptaktion steht auch auf iOS als FAB, weil sie
 oben in der Leiste des iPhones kaum lesbar war. Darüber hinaus weicht nichts
@@ -339,7 +339,7 @@ Nicht das Paket `material_symbols_icons`, es bündelt alle Symbole.
 - **FAB** (Touch: Telefon und Tablet, auch auf iOS; höchstens einer; mit
   Zeiger stattdessen in der Werkzeugleiste): `elevation: 0`, Radius 10,
   Akzent. Unter 600 quadratisch mit Symbol und Tooltip, ab 600
-  `FloatingActionButton.extended` mit Wort (entschieden bei KNX Monitor).
+  `FloatingActionButton.extended` mit Wort (entschieden bei Busclear).
 - **Unumkehrbare Aktion:** `FilledButton(style:
   HorizontTheme.of(context).criticalButton)`, also `critical` mit
   `onCritical`. Die Bestätigung im Dialog mit `horizontDialogAction(…,
@@ -462,16 +462,16 @@ steht in ihrer `pubspec.yaml`.
 
 | App | Repository | Theme | Besonderes |
 | --- | --- | --- | --- |
-| KNX Monitor | `regetskcob/KNX-Monitor-Source` (`~/dev/kalkar-it/knx-monitor/KNX-Monitor-Source`) | `lib/theme/` | Referenz (unten); Gastgeber Home Assistant im Add-on; Serienfarben der Diagramme in `theme/palette.dart` |
+| Busclear | `regetskcob/KNX-Monitor-Source` (`~/dev/kalkar-it/knx-monitor/KNX-Monitor-Source`) | `lib/theme/` | Referenz (unten); Gastgeber Home Assistant im Add-on; Serienfarben der Diagramme in `theme/palette.dart` |
 | Jagdaufseher | `regetskcob/jagdaufseher` (`~/dev/privat/jagdaufseher`) | `lib/theme/` | Karte mit gedämpfter Grundkarte, Reviergrenze im Akzent |
 | Panzergefecht | `regetskcob/wargame` (`~/dev/kalkar-it/wargame`) | `lib/src/ui/theme.dart` | Gelände-Neutrale im Dunkeln, Mona Sans Display Expanded, TV (`lib/src/tv/`) und Watch; Spielwelt-Farben gehören dem Spiel |
 | Kalkar Kompakt | `Kalkar-IT-Solutions/kalkar-kompakt` | `lib/theme/` | Produkt `kalkarKompakt` (Backstein), iOS, Android und Web |
 | Gemarkung | `regetskcob/gemarkung` (`~/dev/privat/gemarkung`) | `lib/theme/` | Produkt `gemarkung` (Heide), macOS, Windows, Linux und VS Code (Web im Webview); Serienfarben des Commit-Graphen in `theme/palette.dart` |
 | Landbote | `regetskcob/landbote` (`~/dev/open-source/landbote`) | `lib/theme/` | Produkt `landbote` (Altrhein), RSS-Reader für iOS, macOS und Android |
 
-## Referenz: KNX Monitor
+## Referenz: Busclear
 
-KNX Monitor ist die erste App auf Horizont. Die folgenden Muster sind dort
+Busclear ist die erste App auf Horizont. Die folgenden Muster sind dort
 gebaut und am iPhone und iPad abgenommen. Die nächsten Apps übernehmen sie,
 statt eigene zu erfinden. Wird ein Muster in einer zweiten App gebraucht,
 wandert es ins Paket (mit Token, Test und Tag). Pfade beziehen sich auf
