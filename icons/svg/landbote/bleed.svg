@@ -16,7 +16,6 @@
       <ellipse cx="24" cy="86" rx="26" ry="8" fill="#1D4A45"/>
       <ellipse cx="82" cy="94" rx="22" ry="7" fill="#1D4A45"/>
     </g>
-
     <rect x="0" y="65.9" width="100" height="1.6" fill="#F1F8F6"/>
     <g filter="url(#hzi44d)" stroke="#0E1F1D" stroke-width="1.6" stroke-linejoin="round">
       <path d="M47 70.4V45h6v25.4z" fill="#C79C63"/>

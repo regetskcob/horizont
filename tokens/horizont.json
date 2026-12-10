@@ -193,22 +193,27 @@
           "text-faint": "#7D8466"
         },
         "icon": {
+          "_note": "Since 0.27.1 drawn like Bahnbaron: a flat night field, a round halo behind the tank, the horizon as a dirt road with ruts, the Keiler of the game from the side, flat fills without outline.",
           "field": "#1E2616",
           "glyph": "#FFB300",
-          "sky": "#A3A877",
-          "sky2": "#7B8A4C",
-          "ground": "#55603A",
-          "ground2": "#3A4426",
-          "horizon": "#D9C48F",
+          "sky": "#303C21",
+          "sky2": "#1C2314",
+          "ground": "#1C2314",
+          "ground2": "#1C2314",
+          "horizon": "#8A7A52",
           "outline": "#1C2416",
           "obj": {
-            "light": "#7FA843",
-            "mid": "#6B9038",
-            "dark": "#4E6B2A",
-            "muzzle": "#3A5520",
-            "track": "#3D3D3B",
-            "tread": "#2A2A28",
-            "wheel": "#5A5B55"
+            "road": "#4A3F2A",
+            "rut": "#3A3121",
+            "light": "#97A86B",
+            "turret": "#83955A",
+            "mid": "#6B7F3A",
+            "dark": "#35401D",
+            "stripe": "#D4A437",
+            "steel": "#262626",
+            "muzzle": "#555555",
+            "track": "#151515",
+            "wheel": "#3A3A3A"
           }
         }
       },

@@ -104,7 +104,9 @@ def save(im: Image.Image, path: Path, size=None, alpha=True) -> None:
 # The ground's horizon in the TV art (y 66.7 of 100) and the ink of the
 # outlines, which the name on the top shelf takes.
 HORIZON = 0.667
-INK = (0x1C, 0x24, 0x16)
+# Light text on the dark night field (since 0.27.1), neutralDark.text of
+# Panzergefecht.
+INK = (0xE6, 0xE2, 0xD3)
 
 
 def ground(svg: Path, w: int, h: int, horizon: float, shot: Path, work: Path) -> Image.Image:
@@ -147,7 +149,7 @@ def scene(svg: Path, size: tuple[int, int], tank_h: float, tank_x: float, shot: 
                                   round(h * 0.13))
         draw = ImageDraw.Draw(pic)
         x = round(w * tank_x + t.width / 2 + h * 0.08)
-        draw.text((x, round(horizon * h - h * 0.012)), name.upper(), font=font, fill=INK,
+        draw.text((x, round(horizon * h - h * 0.012)), name, font=font, fill=INK,
                   anchor="ls")
     return pic
 

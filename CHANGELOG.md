@@ -4,6 +4,16 @@ Jede Version gilt zugleich für Tokens (`tokens/horizont.json`), das
 Flutter-Paket (`flutter/pubspec.yaml`) und den Git-Tag. Apps und Seiten hängen
 an einem Tag; unter „Heben“ steht, was beim Wechsel zu tun ist.
 
+## Unveröffentlicht
+
+### Geändert
+
+- **App-Icon Panzergefecht:** Gezeichnet wie das Schwesterspiel Bahnbaron: dunkles Nachtfeld mit
+  rundem Hof, der Horizont als Erdweg mit Spurrillen, darauf der Keiler aus dem Spiel von der
+  Seite (Keilturm, Rohr mit Rauchabsauger, Streifen in Signalgelb), flach ohne Umriss und
+  Schatten. Die Variante `top` (Draufsicht) entfällt. Im Top-Shelf steht der Name hell und in
+  normaler Schreibweise. Heben: `tool/store/horizont_icons.py` in Panzergefecht.
+
 ## 0.27.0
 
 ### Geändert

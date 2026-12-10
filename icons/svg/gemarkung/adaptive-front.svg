@@ -15,8 +15,6 @@
       <g stroke="none">
         <path d="M47.9 25.8h2.2v44h-2.2z" fill="#EBD5AE"/>
         <g stroke="#4A3F33" stroke-width="1.1" stroke-linecap="round"><path d="M57 33.2h10M57 36h7"/><path d="M43 47h-11M43 49.8h-8"/></g>
-        <g fill="#432F5E"><circle cx="40.6" cy="71" r="2.6"/><circle cx="44.4" cy="69.8" r="3"/><circle cx="56" cy="70.4" r="2.6"/><circle cx="59.4" cy="71.4" r="2.2"/><circle cx="74" cy="70.6" r="2.4"/></g>
-        <g fill="#8A68B0"><circle cx="40" cy="70.2" r="1.6"/><circle cx="43.8" cy="68.8" r="1.9"/><circle cx="55.6" cy="69.4" r="1.6"/><circle cx="73.4" cy="69.8" r="1.4"/></g>
       </g>
     </g>
   </g>
