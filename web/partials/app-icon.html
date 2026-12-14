@@ -233,29 +233,32 @@
              side: an enamelled box with a rounded top, the door at the
              front end, the red flag raised for new mail. Light from the
              upper left. */}}
-      <path d="M47 70.4V45h6v25.4z" fill="{{ $o.wood }}"/>
-      <path d="M40 46.4v-3h20v3z" fill="{{ $o.woodDark }}"/>
-      <path d="M64.6 40V12.6h2.8V40z" fill="{{ $o.flagDark }}"/>
-      <path d="M67.4 12.6h11v8h-11z" fill="{{ $o.flag }}"/>
-      <path d="M22 44V36a9 9 0 0 1 9-9h34a9 9 0 0 1 9 9v8z" fill="{{ $o.mid }}"/>
-      <path d="M22 44V36a9 9 0 0 1 9-9h0v17z" fill="{{ $o.light }}"/>
-      <g stroke="none">
-        <path d="M47.9 47.2h2.2v22.6h-2.2z" fill="{{ $o.woodLight }}"/>
-        <path d="M33 29.4h31a7 7 0 0 1 6.4 4.2H33z" fill="{{ $o.light }}" opacity=".7"/>
-        <path d="M31.8 40.2h41.4V43.2H31.8z" fill="{{ $o.dark }}"/>
-        <path d="M67.4 17.4h10.2v2.2H67.4z" fill="{{ $o.flagDark }}" opacity=".6"/>
-        <circle cx="26.6" cy="36.4" r="1.5" fill="{{ $o.knob }}"/>
+      {{- /* Shifted right so box, flag and the paper in its door sit in the middle. The paper is drawn first: the box covers its end, so it comes out of the door. */}}
+      <g transform="translate(7 0)">
+        {{- /* The morning paper, rolled, sticking out of the door, a red band around it. */}}
+        <path d="M11 30.6h19v10.8H11z" fill="{{ $o.paper }}"/>
+        <ellipse cx="11" cy="36" rx="3" ry="5.4" fill="{{ $o.paperDark }}"/>
+        <g stroke="none">
+          <path d="M18.6 30.6h3v10.8h-3z" fill="{{ $o.flag }}"/>
+          <path d="M13.6 31.8h16.4v1.8H13.6z" fill="{{ $o.paperLight }}" opacity=".7"/>
+          <path d="M13.6 38.8h16.4v1.6H13.6z" fill="{{ $o.paperDark }}" opacity=".6"/>
+        </g>
+        <path d="M11 33.2a1.4 2.6 0 1 1 0 5.2a2.2 1.6 0 0 1 0 -3.2" fill="none" stroke-width="1"/>
+        <path d="M47 70.4V45h6v25.4z" fill="{{ $o.wood }}"/>
+        <path d="M40 46.4v-3h20v3z" fill="{{ $o.woodDark }}"/>
+        <path d="M64.6 40V12.6h2.8V40z" fill="{{ $o.flagDark }}"/>
+        <path d="M67.4 12.6h11v8h-11z" fill="{{ $o.flag }}"/>
+        <path d="M22 44V36a9 9 0 0 1 9-9h34a9 9 0 0 1 9 9v8z" fill="{{ $o.mid }}"/>
+        <path d="M22 44V36a9 9 0 0 1 9-9h0v17z" fill="{{ $o.light }}"/>
+        <g stroke="none">
+          <path d="M47.9 47.2h2.2v22.6h-2.2z" fill="{{ $o.woodLight }}"/>
+          <path d="M33 29.4h31a7 7 0 0 1 6.4 4.2H33z" fill="{{ $o.light }}" opacity=".7"/>
+          <path d="M31.8 40.2h41.4V43.2H31.8z" fill="{{ $o.dark }}"/>
+          <path d="M67.4 17.4h10.2v2.2H67.4z" fill="{{ $o.flagDark }}" opacity=".6"/>
+          <circle cx="26.6" cy="36.4" r="1.5" fill="{{ $o.knob }}"/>
+        </g>
+        <circle cx="66" cy="37.6" r="1.9" fill="{{ $o.knob }}"/>
       </g>
-      <circle cx="66" cy="37.6" r="1.9" fill="{{ $o.knob }}"/>
-      {{- /* The morning paper, rolled, sticking out of the door, a red band around it. */}}
-      <path d="M11 30.6h19v10.8H11z" fill="{{ $o.paper }}"/>
-      <ellipse cx="11" cy="36" rx="3" ry="5.4" fill="{{ $o.paperDark }}"/>
-      <g stroke="none">
-        <path d="M18.6 30.6h3v10.8h-3z" fill="{{ $o.flag }}"/>
-        <path d="M13.6 31.8h16.4v1.8H13.6z" fill="#FFFFFF" opacity=".7"/>
-        <path d="M13.6 38.8h16.4v1.6H13.6z" fill="{{ $o.paperDark }}" opacity=".6"/>
-      </g>
-      <path d="M11 33.2a1.4 2.6 0 1 1 0 5.2a2.2 1.6 0 0 1 0 -3.2" fill="none" stroke-width="1"/>
     {{- else if eq $p "panzergefecht" }}
       {{- /* The Keiler of the game (tank_painter.dart) from the side: wedge
              turret with hatch, gun with bore evacuator (its white ring sits on

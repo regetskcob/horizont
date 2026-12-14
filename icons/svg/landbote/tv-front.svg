@@ -8,28 +8,30 @@
   </defs>
   <g clip-path="url(#hzi48c)">
     <g filter="url(#hzi48d)" stroke="#0E1F1D" stroke-width="1.6" stroke-linejoin="round">
-      <path d="M47 70.4V45h6v25.4z" fill="#C79C63"/>
-      <path d="M40 46.4v-3h20v3z" fill="#8C6638"/>
-      <path d="M64.6 40V12.6h2.8V40z" fill="#A9342A"/>
-      <path d="M67.4 12.6h11v8h-11z" fill="#D9473A"/>
-      <path d="M22 44V36a9 9 0 0 1 9-9h34a9 9 0 0 1 9 9v8z" fill="#D6CCB6"/>
-      <path d="M22 44V36a9 9 0 0 1 9-9h0v17z" fill="#F3EEE2"/>
-      <g stroke="none">
-        <path d="M47.9 47.2h2.2v22.6h-2.2z" fill="#E3C08B"/>
-        <path d="M33 29.4h31a7 7 0 0 1 6.4 4.2H33z" fill="#F3EEE2" opacity=".7"/>
-        <path d="M31.8 40.2h41.4V43.2H31.8z" fill="#A89C83"/>
-        <path d="M67.4 17.4h10.2v2.2H67.4z" fill="#A9342A" opacity=".6"/>
-        <circle cx="26.6" cy="36.4" r="1.5" fill="#3B3A35"/>
+      <g transform="translate(7 0)">
+        <path d="M11 30.6h19v10.8H11z" fill="#F8F5EE"/>
+        <ellipse cx="11" cy="36" rx="3" ry="5.4" fill="#D3CBB8"/>
+        <g stroke="none">
+          <path d="M18.6 30.6h3v10.8h-3z" fill="#D9473A"/>
+          <path d="M13.6 31.8h16.4v1.8H13.6z" fill="#FFFFFF" opacity=".7"/>
+          <path d="M13.6 38.8h16.4v1.6H13.6z" fill="#D3CBB8" opacity=".6"/>
+        </g>
+        <path d="M11 33.2a1.4 2.6 0 1 1 0 5.2a2.2 1.6 0 0 1 0 -3.2" fill="none" stroke-width="1"/>
+        <path d="M47 70.4V45h6v25.4z" fill="#C79C63"/>
+        <path d="M40 46.4v-3h20v3z" fill="#8C6638"/>
+        <path d="M64.6 40V12.6h2.8V40z" fill="#A9342A"/>
+        <path d="M67.4 12.6h11v8h-11z" fill="#D9473A"/>
+        <path d="M22 44V36a9 9 0 0 1 9-9h34a9 9 0 0 1 9 9v8z" fill="#D6CCB6"/>
+        <path d="M22 44V36a9 9 0 0 1 9-9h0v17z" fill="#F3EEE2"/>
+        <g stroke="none">
+          <path d="M47.9 47.2h2.2v22.6h-2.2z" fill="#E3C08B"/>
+          <path d="M33 29.4h31a7 7 0 0 1 6.4 4.2H33z" fill="#F3EEE2" opacity=".7"/>
+          <path d="M31.8 40.2h41.4V43.2H31.8z" fill="#A89C83"/>
+          <path d="M67.4 17.4h10.2v2.2H67.4z" fill="#A9342A" opacity=".6"/>
+          <circle cx="26.6" cy="36.4" r="1.5" fill="#3B3A35"/>
+        </g>
+        <circle cx="66" cy="37.6" r="1.9" fill="#3B3A35"/>
       </g>
-      <circle cx="66" cy="37.6" r="1.9" fill="#3B3A35"/>
-      <path d="M11 30.6h19v10.8H11z" fill="#F8F5EE"/>
-      <ellipse cx="11" cy="36" rx="3" ry="5.4" fill="#D3CBB8"/>
-      <g stroke="none">
-        <path d="M18.6 30.6h3v10.8h-3z" fill="#D9473A"/>
-        <path d="M13.6 31.8h16.4v1.8H13.6z" fill="#FFFFFF" opacity=".7"/>
-        <path d="M13.6 38.8h16.4v1.6H13.6z" fill="#D3CBB8" opacity=".6"/>
-      </g>
-      <path d="M11 33.2a1.4 2.6 0 1 1 0 5.2a2.2 1.6 0 0 1 0 -3.2" fill="none" stroke-width="1"/>
     </g>
   </g>
 </svg>

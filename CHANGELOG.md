@@ -10,7 +10,8 @@ an einem Tag; unter „Heben“ steht, was beim Wechsel zu tun ist.
 
 - **Landbote heißt jetzt Morgenausgabe** (der Name war im App Store vergeben; die id bleibt
   `landbote`). Das App-Icon behält den Briefkasten und bekommt die gerollte Morgenzeitung in der
-  Klappe und ein warmes Morgenlicht am Horizont (`obj.paper`, `obj.paperDark`, `obj.dawn`).
+  Klappe und ein warmes Morgenlicht am Horizont (`obj.paper`, `obj.paperLight`, `obj.paperDark`,
+  `obj.dawn`). Briefkasten und Zeitung stehen zusammen in der Mitte, die Rolle kommt aus der Klappe.
 - **App-Icon Panzergefecht:** Gezeichnet wie das Schwesterspiel Bahnbaron: dunkles Nachtfeld mit
   rundem Hof, der Horizont als Erdweg mit Spurrillen, darauf der Keiler aus dem Spiel von der
   Seite (Keilturm, Rohr mit Rauchabsauger, Streifen in Signalgelb), flach ohne Umriss und
