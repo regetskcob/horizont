@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="hz-app-icon" width="1024" height="1024" viewBox="-25 -25 150 150" role="img" aria-label="App-Icon Landbote">
+<svg xmlns="http://www.w3.org/2000/svg" class="hz-app-icon" width="1024" height="1024" viewBox="-25 -25 150 150" role="img" aria-label="App-Icon Morgenausgabe">
   <defs>
     <clipPath id="hzi45c"><rect x="-25" y="-25" width="150" height="150"/></clipPath>
     <linearGradient id="hzi45s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E1ECEA"/><stop offset="1" stop-color="#AFC7C3"/></linearGradient>
@@ -8,6 +8,7 @@
   </defs>
   <g clip-path="url(#hzi45c)">
     <rect x="-25" y="-25" width="150" height="91.7" fill="url(#hzi45s)"/>
+    <ellipse cx="34" cy="66.7" rx="46" ry="13" fill="#F2C58A" filter="url(#hzi45b)" opacity=".85"/>
     <rect x="-25" y="66.7" width="150" height="58.3" fill="#2D6A63"/>
     <g filter="url(#hzi45b)" opacity=".7">
       <ellipse cx="18" cy="22" rx="24" ry="11" fill="#AFC7C3"/>

@@ -18,7 +18,8 @@
   product since 0.9.0: the town hall of Kalkar, accent Backstein. Gemarkung,
   the Git client, since 0.11.0: a signpost at a fork, accent Heide.
   Landbote, the RSS reader, since 0.12.0: a mailbox on its post at the
-  field edge with the flag raised, accent Altrhein.
+  field edge with the flag raised, accent Altrhein; renamed Morgenausgabe in
+  0.28.0 (id stays landbote): the rolled morning paper in the door, dawn on the horizon.
 
   For the platform exports (tool/export_icons.sh):
     shape  rounded (default, the web and the doc) | bleed (square, the OS
@@ -54,6 +55,10 @@
     <rect x="{{ $x0 }}" y="{{ $y0 }}" width="{{ $w }}" height="{{ sub 66.7 $y0 }}" fill="url(#{{ $u }}s)"/>
     {{- if eq $p "regetskcob" }}
     <circle cx="74" cy="66.7" r="9" fill="{{ $o.sun }}" opacity=".95"/>
+    {{- end }}
+    {{- if eq $p "landbote" }}
+    {{- /* Morgenausgabe: the first light of the morning on the horizon, a warm glow without a sun. */}}
+    <ellipse cx="34" cy="66.7" rx="46" ry="13" fill="{{ $o.dawn }}" filter="url(#{{ $u }}b)" opacity=".85"/>
     {{- end }}
     <rect x="{{ $x0 }}" y="66.7" width="{{ $w }}" height="{{ sub (add $y0 $h) 66.7 }}" fill="{{ $c.ground }}"/>
     <g filter="url(#{{ $u }}b)" opacity=".7">
@@ -242,6 +247,15 @@
         <circle cx="26.6" cy="36.4" r="1.5" fill="{{ $o.knob }}"/>
       </g>
       <circle cx="66" cy="37.6" r="1.9" fill="{{ $o.knob }}"/>
+      {{- /* The morning paper, rolled, sticking out of the door, a red band around it. */}}
+      <path d="M11 30.6h19v10.8H11z" fill="{{ $o.paper }}"/>
+      <ellipse cx="11" cy="36" rx="3" ry="5.4" fill="{{ $o.paperDark }}"/>
+      <g stroke="none">
+        <path d="M18.6 30.6h3v10.8h-3z" fill="{{ $o.flag }}"/>
+        <path d="M13.6 31.8h16.4v1.8H13.6z" fill="#FFFFFF" opacity=".7"/>
+        <path d="M13.6 38.8h16.4v1.6H13.6z" fill="{{ $o.paperDark }}" opacity=".6"/>
+      </g>
+      <path d="M11 33.2a1.4 2.6 0 1 1 0 5.2a2.2 1.6 0 0 1 0 -3.2" fill="none" stroke-width="1"/>
     {{- else if eq $p "panzergefecht" }}
       {{- /* The Keiler of the game (tank_painter.dart) from the side: wedge
              turret with hatch, gun with bore evacuator (its white ring sits on
