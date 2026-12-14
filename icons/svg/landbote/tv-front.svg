@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="hz-app-icon" width="1280" height="767.9998464000307" viewBox="-33.3333 0 166.6667 100" role="img" aria-label="App-Icon Landbote">
+<svg xmlns="http://www.w3.org/2000/svg" class="hz-app-icon" width="1280" height="767.9998464000307" viewBox="-33.3333 0 166.6667 100" role="img" aria-label="App-Icon Morgenausgabe">
   <defs>
     <clipPath id="hzi48c"><rect x="-33.3333" y="0" width="166.6667" height="100"/></clipPath>
     <linearGradient id="hzi48s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E1ECEA"/><stop offset="1" stop-color="#AFC7C3"/></linearGradient>
@@ -22,6 +22,14 @@
         <circle cx="26.6" cy="36.4" r="1.5" fill="#3B3A35"/>
       </g>
       <circle cx="66" cy="37.6" r="1.9" fill="#3B3A35"/>
+      <path d="M11 30.6h19v10.8H11z" fill="#F8F5EE"/>
+      <ellipse cx="11" cy="36" rx="3" ry="5.4" fill="#D3CBB8"/>
+      <g stroke="none">
+        <path d="M18.6 30.6h3v10.8h-3z" fill="#D9473A"/>
+        <path d="M13.6 31.8h16.4v1.8H13.6z" fill="#FFFFFF" opacity=".7"/>
+        <path d="M13.6 38.8h16.4v1.6H13.6z" fill="#D3CBB8" opacity=".6"/>
+      </g>
+      <path d="M11 33.2a1.4 2.6 0 1 1 0 5.2a2.2 1.6 0 0 1 0 -3.2" fill="none" stroke-width="1"/>
     </g>
   </g>
 </svg>

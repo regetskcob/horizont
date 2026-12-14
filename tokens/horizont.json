@@ -293,7 +293,7 @@
         }
       },
       "landbote": {
-        "name": "Landbote",
+        "name": "Morgenausgabe",
         "role": "RSS-Reader, iOS, macOS und Android",
         "accentName": "Altrhein",
         "light": {
@@ -309,7 +309,7 @@
           "accent-text": "#80CFC5"
         },
         "icon": {
-          "_comment": "App-Icon von Landbote: Wiese am Altrhein unter hellem Himmel, am Feldrand ein Briefkasten auf einem hoelzernen Pfosten, die rote Fahne steht (neue Post).",
+          "_comment": "App-Icon von Morgenausgabe (bis 12/2026 Landbote, die id bleibt): Wiese am Altrhein im ersten Morgenlicht, am Feldrand ein Briefkasten auf einem hoelzernen Pfosten, aus der Klappe ragt die gerollte Zeitung mit roter Banderole, die rote Fahne steht.",
           "field": "#1E6B66",
           "glyph": "#EFF7F5",
           "sky": "#E1ECEA",
@@ -327,7 +327,11 @@
             "woodDark": "#8C6638",
             "flag": "#D9473A",
             "flagDark": "#A9342A",
-            "knob": "#3B3A35"
+            "knob": "#3B3A35",
+            "paper": "#F8F5EE",
+            "paperLight": "#FFFFFF",
+            "paperDark": "#D3CBB8",
+            "dawn": "#F2C58A"
           }
         }
       },

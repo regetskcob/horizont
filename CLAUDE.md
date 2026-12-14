@@ -230,7 +230,8 @@ Einrichtungen.
   grünen Buskabel (Busclear), Panzer in Seitenansicht (Panzergefecht),
   das Rathaus Kalkar (Kalkar Kompakt), ein Wegweiser mit zwei Armen an
   der Weggabelung (Gemarkung), ein Briefkasten auf seinem Pfosten am
-  Feldrand mit gehobener Fahne (Landbote).
+  Feldrand mit gehobener Fahne und der Morgenzeitung in der Klappe, dahinter
+  Morgenlicht (Morgenausgabe, bis Dezember 2026 Landbote, id `landbote`).
   Dazu drei Glyphen ohne App-Icon: das offene Buch für den Blog, die
   Sonne auf der Linie für Horizont und der Prompt `>` leicht über der
   Linie schwebend für Kalkar IT Solutions, die Linie ist sein Cursor; als
@@ -519,8 +520,8 @@ Nutzer entschieden, nicht von der Sitzung.
   22.10.2026 offline und das Projekt nicht auf der Flurkarte), Panzergefecht
   (`regetskcob/wargame`, Spiel mit TV und Watch, Landingpage `site/`) und
   Kalkar Kompakt (`Kalkar-IT-Solutions/kalkar-kompakt`), Gemarkung
-  (`regetskcob/gemarkung`, Desktop und VS Code), Landbote
-  (RSS-Reader, iOS, macOS und Android), dazu der Blog
+  (`regetskcob/gemarkung`, Desktop und VS Code), Morgenausgabe
+  (`Kalkar-IT-Solutions/morgenausgabe`, RSS-Reader, früher Landbote), dazu der Blog
   (`regetskcob/regetskcob.github.io`), die Seite von Kalkar IT
   (`Kalkar-IT-Solutions/landing-page`) und die Vorschau unter `/preview/`
   (`regetskcob/preview`). Busclear ist die Referenz für die anderen Apps.

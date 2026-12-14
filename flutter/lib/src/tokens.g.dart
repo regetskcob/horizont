@@ -400,10 +400,10 @@ class HorizontProduct {
     mark: HorizontGlyphs.gemarkung,
   );
 
-  /// Landbote: RSS-Reader, iOS, macOS und Android.
+  /// Morgenausgabe: RSS-Reader, iOS, macOS und Android.
   static const HorizontProduct landbote = HorizontProduct(
     id: 'landbote',
-    displayName: 'Landbote',
+    displayName: 'Morgenausgabe',
     accentName: 'Altrhein',
     light: HzAccent(
       accent: Color(0xFF1E6B66),
