@@ -310,7 +310,7 @@ ohne zu fragen:
   umschließt Icon und Wort und füllt nicht das ganze Feld. Icon 24 in
   `accent-text`, Wort halbfett in `text`.
 - **Hauptaktion als FAB auf Touch** (entschieden bei der Umstellung von Busclear,
-  regetskcob/KNX-Monitor#23): Auf Telefon und Tablet steht die eine
+  regetskcob/Busclear#23): Auf Telefon und Tablet steht die eine
   Hauptaktion als schwebender Knopf, auf iOS wie auf Android. Oben in der
   Leiste neben Kennung, Titel und Symbolen war sie am iPhone kaum lesbar.
   Der FAB trägt sein Wort, auch am Telefon (entschieden am 16.11.2026 nach
@@ -514,7 +514,7 @@ Nutzer entschieden, nicht von der Sitzung.
   `hz-kennung`, `hz-badge`, `hz-symbol`, `hz-facts`, `hz-karte`) zusammen, nie aus
   nachgebautem HTML. Die Mounts stehen in `docs/web.md`. Fehlt ein Baustein,
   kommt er hierher, nicht in die Seite.
-- **Wer Horizont nutzt:** die Apps Busclear (`regetskcob/KNX-Monitor-Source`,
+- **Wer Horizont nutzt:** die Apps Busclear (`regetskcob/Busclear-Source`,
   App, Landingpage `site/` und Teaser `teaser/`), Jagdaufseher
   (`regetskcob/jagdaufseher`, App und Web; die Landingpage ist seit
   22.10.2026 offline und das Projekt nicht auf der Flurkarte), Panzergefecht
