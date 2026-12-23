@@ -18,7 +18,7 @@ jobs:
     env:
       # Same Hugo as the blog. No Go needed: the module config only mounts
       # local folders, nothing is imported.
-      HUGO_VERSION: 0.154.5
+      HUGO_VERSION: 0.172.4
       TZ: Europe/Berlin
     steps:
       - name: Checkout

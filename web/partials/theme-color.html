@@ -9,9 +9,9 @@
   scheme   optional "dark" for a page that is dark only: one colour, the
            dark bg, in both modes.
 */ -}}
-{{- $n := site.Data.horizont.color.neutral -}}
+{{- $n := hugo.Data.horizont.color.neutral -}}
 {{- $dark := $n.dark.bg -}}
-{{- with .product }}{{ with index site.Data.horizont.color.product . }}{{ with .neutralDark }}{{ $dark = .bg }}{{ end }}{{ end }}{{ end -}}
+{{- with .product }}{{ with index hugo.Data.horizont.color.product . }}{{ with .neutralDark }}{{ $dark = .bg }}{{ end }}{{ end }}{{ end -}}
 {{- if eq .scheme "dark" }}
 <meta name="theme-color" content="{{ $dark }}">
 {{- else }}

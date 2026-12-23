@@ -4,7 +4,7 @@ Jede Version gilt zugleich für Tokens (`tokens/horizont.json`), das
 Flutter-Paket (`flutter/pubspec.yaml`) und den Git-Tag. Apps und Seiten hängen
 an einem Tag; unter „Heben“ steht, was beim Wechsel zu tun ist.
 
-## Unveröffentlicht
+## 0.28.0
 
 ### Geändert
 
@@ -17,6 +17,14 @@ an einem Tag; unter „Heben“ steht, was beim Wechsel zu tun ist.
   Seite (Keilturm, Rohr mit Rauchabsauger, Streifen in Signalgelb), flach ohne Umriss und
   Schatten. Die Variante `top` (Draufsicht) entfällt. Im Top-Shelf steht der Name hell und in
   normaler Schreibweise. Heben: `tool/store/horizont_icons.py` in Panzergefecht.
+
+- **Hugo 0.156 oder neuer:** Die Web-Partials lesen Daten über `hugo.Data` statt `site.Data`, das
+  Hugo entfernt hat. Die Dokumentation baut mit Hugo 0.172.4.
+
+### Heben
+
+- Hugo ab 0.156 verwenden (auch in den Workflows) und in eigenen Vorlagen `site.Data` durch
+  `hugo.Data` ersetzen.
 
 ## 0.27.0
 

@@ -35,7 +35,7 @@
 {{- $glyphs := dict "blog" "Blog" "horizont" "Horizont" "kalkar-it" "Kalkar IT Solutions" -}}
 {{- $colors := dict -}}
 {{- $label := index $glyphs $p -}}
-{{- with index site.Data.horizont.color.product $p }}{{ $colors = .icon }}{{ $label = .name }}{{ end -}}
+{{- with index hugo.Data.horizont.color.product $p }}{{ $colors = .icon }}{{ $label = .name }}{{ end -}}
 {{- $stroke := .color | default "currentColor" -}}
 {{- if $icon }}{{ $stroke = $colors.glyph }}{{ end -}}
 <svg xmlns="http://www.w3.org/2000/svg" class="hz-mark" width="{{ $size }}" height="{{ $size }}" viewBox="0 0 100 100" role="img" aria-label="{{ $label }}" fill="none" stroke="{{ $stroke }}" stroke-width="{{ cond $icon 5 7 }}" stroke-linecap="square" stroke-linejoin="miter">
@@ -65,7 +65,7 @@
   <path d="M{{ cond $icon 0 4 }} 66.7H35M65 66.7H{{ cond $icon 100 96 }}"/>
   <path d="M35 40h30v34H35zM50 40v34"/>
   {{- else if and (eq $p "blog") .object }}
-  {{- $o := site.Data.horizont.color.mark.blog }}
+  {{- $o := hugo.Data.horizont.color.mark.blog }}
   {{- $book := "M17 56c11-4.5 22-4.5 33 2 11-6.5 22-6.5 33-2V29c-11-4.5-22-4.5-33 2-11-6.5-22-6.5-33-2z" }}
   <path d="M4 66.7H96"/>
   {{- /* Lifted off the line: the cover ends about 2 px above it at 28 px, wider than the pages. */}}
@@ -79,7 +79,7 @@
   <path d="M17 64.7c11-4.5 22-4.5 33 2 11-6.5 22-6.5 33-2V38c-11-4.5-22-4.5-33 2-11-6.5-22-6.5-33-2z"/>
   <path d="M50 40v26.7"/>
   {{- else if and (eq $p "horizont") .object }}
-  {{- $o := site.Data.horizont.color.mark.horizont }}
+  {{- $o := hugo.Data.horizont.color.mark.horizont }}
   <g stroke="none">
     <path d="M27 66.7a23 23 0 0 1 46 0z" style="fill:{{ $o.sun }}"/>
     <path d="M38 66.7a12 12 0 0 1 24 0z" style="fill:{{ $o.core }}"/>

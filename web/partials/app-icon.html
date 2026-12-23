@@ -29,7 +29,7 @@
 */ -}}
 {{- $p := .product | default "regetskcob" -}}
 {{- $size := .size | default 96 -}}
-{{- $entry := index site.Data.horizont.color.product $p | default (index site.Data.horizont.color.mark $p) -}}
+{{- $entry := index hugo.Data.horizont.color.product $p | default (index hugo.Data.horizont.color.mark $p) -}}
 {{- if not $entry.icon }}{{ errorf "horizont/app-icon: %q has no icon colours" $p }}{{ end -}}
 {{- $c := $entry.icon -}}
 {{- $o := $c.obj -}}
