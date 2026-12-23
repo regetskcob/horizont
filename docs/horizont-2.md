@@ -62,7 +62,7 @@ genau das aus dem heutigen Stand; `--check` prüft nur die Kontraste.
 | Gemarkung | `regetskcob/gemarkung` | Heide, Wegweiser, Icons |
 | Landbote | `regetskcob/landbote` | Altrhein, Briefkasten, Icons |
 | Streuwerk | `regetskcob/streuwerk` | Pflaume, Saatsack, Icons |
-| Busclear | `regetskcob/KNX-Monitor-Source` | Bus, Busklemme, `soft`, Icons |
+| Busclear | `regetskcob/Busclear-Source` | Bus, Busklemme, `soft`, Icons |
 | Jagdaufseher | `regetskcob/jagdaufseher` | Tanne, Kanzel, Icons |
 | Panzergefecht | `regetskcob/wargame` | Signalgelb, Panzer, Gelände (`neutralDark`), tvOS-Ebenen |
 | Kalkar Kompakt | `Kalkar-IT-Solutions/kalkar-kompakt` | Backstein, Rathaus, Icons |

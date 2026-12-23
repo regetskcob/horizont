@@ -462,7 +462,7 @@ steht in ihrer `pubspec.yaml`.
 
 | App | Repository | Theme | Besonderes |
 | --- | --- | --- | --- |
-| Busclear | `regetskcob/KNX-Monitor-Source` (`~/dev/kalkar-it/knx-monitor/KNX-Monitor-Source`) | `lib/theme/` | Referenz (unten); Gastgeber Home Assistant im Add-on; Serienfarben der Diagramme in `theme/palette.dart` |
+| Busclear | `regetskcob/Busclear-Source` (`~/dev/kalkar-it/knx-monitor/Busclear-Source`) | `lib/theme/` | Referenz (unten); Gastgeber Home Assistant im Add-on; Serienfarben der Diagramme in `theme/palette.dart` |
 | Jagdaufseher | `regetskcob/jagdaufseher` (`~/dev/privat/jagdaufseher`) | `lib/theme/` | Karte mit gedämpfter Grundkarte, Reviergrenze im Akzent |
 | Panzergefecht | `regetskcob/wargame` (`~/dev/kalkar-it/wargame`) | `lib/src/ui/theme.dart` | Gelände-Neutrale im Dunkeln, Mona Sans Display Expanded, TV (`lib/src/tv/`) und Watch; Spielwelt-Farben gehören dem Spiel |
 | Kalkar Kompakt | `Kalkar-IT-Solutions/kalkar-kompakt` | `lib/theme/` | Produkt `kalkarKompakt` (Backstein), iOS, Android und Web |
@@ -475,7 +475,7 @@ Busclear ist die erste App auf Horizont. Die folgenden Muster sind dort
 gebaut und am iPhone und iPad abgenommen. Die nächsten Apps übernehmen sie,
 statt eigene zu erfinden. Wird ein Muster in einer zweiten App gebraucht,
 wandert es ins Paket (mit Token, Test und Tag). Pfade beziehen sich auf
-`regetskcob/KNX-Monitor`.
+`regetskcob/Busclear`.
 
 ### Aufbau des Theme-Ordners
 
