@@ -53,7 +53,7 @@ CSS in der Reihenfolge Tokens, Komponenten, eigene Regeln. `tokens.css` ist
 ein Template:
 
 ```go-html-template
-{{ $hz := site.Data.horizont }}
+{{ $hz := hugo.Data.horizont }}
 {{ $css := slice
   (resources.Get "css/horizont/tokens.css" | resources.ExecuteAsTemplate "css/horizont-tokens.css" $hz)
   (resources.Get "css/horizont/components.css")

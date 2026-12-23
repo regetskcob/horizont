@@ -22,7 +22,7 @@
   links in reading order; the grid only places them. Shortcode hz-karte
   puts it on a page (/karte/, the map without JavaScript).
 */ -}}
-{{- $flur := site.Data.flur -}}
+{{- $flur := hugo.Data.flur -}}
 {{- $home := .home | default "regetskcob" -}}
 {{- $here := .here | default $home -}}
 {{- $field := .field | default "" -}}
