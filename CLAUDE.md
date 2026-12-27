@@ -41,7 +41,8 @@ wird daher für alle Formfaktoren mitgedacht, nicht nur für das Telefon.
    Rahmen nur, wo sie etwas ordnen, Listen bekommen keine Karte pro Zeile.
 2. **Linien statt Schatten.** Keine Elevation, kein Glow und keine Verläufe
    in der Oberfläche. Systemschatten (macOS-Fenster, iOS-Menüs) bleiben.
-   Ausnahme: App-Icons, die sind Bilder.
+   Ausnahmen: App-Icons, die sind Bilder, und Apps in der gehobenen Stufe
+   (siehe „Gehobene Stufe“).
 3. **Eine Farbe pro Produkt.** Alles andere ist Papier und Tinte. Der Akzent
    markiert nur die Hauptaktion und die Auswahl, Status hat eigene Farben.
    Symbolknöpfe und Aktionen der Leiste stehen in Textfarbe, Links in
@@ -172,7 +173,8 @@ oder Seite schreiben.
   Karte: Nebeneinander sollen Rundungen gleich sein. `10` nur für frei
   stehende Karten (Raster, Übersicht) und Sheets. Rund ist nur, was
   rund sein muss (Schalter, Ortspunkt, Avatar). Keine Pillen-Knöpfe, keine
-  Pillen-Chips.
+  Pillen-Chips (in Apps weichen die weiche und die gehobene Stufe ab, siehe
+  dort).
 - **Linien:** 1 px Haarlinie (`line.hairline`; `line.rule` ist dieselbe
   Linie als Trenner zwischen Abschnitten), 2 px Auswahl und Fokus. Ein Umriss, eine
   Farbe: Alles mit Rahmen (Karte, Feld, Knopf, Segment, Chip,
@@ -397,6 +399,28 @@ die Doku bleiben in der Standardstufe; die weiche Stufe gibt es nur in Flutter.
   ohne Lockup im Kopf, der Fuß (etwa der Expertenmodus) ohne eigene Fläche. Zeilen bleiben 44 hoch
   auf Touch (Busclear hatte 38), 32 mit Zeiger.
 - **Eigene Farben** nur als Token (`color.product.<id>.soft`). Ein Gastgeber behält seine Neutralen.
+
+## Gehobene Stufe (0.29.0, Wahl je App)
+
+Vom Nutzer entschieden am 27.12.2026 für Busclear und Kalkar Kompakt, eine bewusste Ausnahme von
+„Linien statt Schatten“. `buildHorizontTheme(…, style: HorizontStyle.lifted)` baut sie auf der
+weichen Stufe auf; Farben, Kennung, Zähler, Auswahl und Seitenleiste bleiben wie dort. Vorgabe in
+Apps ist weiter die weiche Stufe, Webseiten bleiben in der Standardstufe. Eine weitere App bekommt
+sie nur auf Entscheidung des Nutzers.
+
+- **Karten heben sich ab:** zwei Schatten in Schwarz aus `lifted` statt eines Umrisses, ein weiter
+  weicher und ein schmaler unter der Kante. Das gilt auch für Dialoge und Menüs. Im Dunkeln, wo ein
+  Schatten kaum zu sehen ist, trägt die Karte dazu die Haarlinie in `line`, bei „Kontrast erhöhen“
+  die in `line-strong`.
+- **Radien aus `lifted`:** Karte 20, Kachel und Feld 14, Blatt 28. Felder mit Zeiger bleiben bei 8,
+  sonst würden sie in Höhe 28 zu Pillen.
+- **Kapsel-Knöpfe.** Der zweite Knopf (`OutlinedButton`) ist getönt statt umrandet, auch der FAB ist
+  eine Kapsel.
+- **Auswahl** nur als Tönung, bei „Kontrast erhöhen“ dazu 2 px Akzent. Eine Linie auf einer Karte
+  hat sonst immer eine Bedeutung (`mark`, etwa ein Alarm in `critical`).
+- **Abschnittstitel** in `title-3` und `accent-text` statt der Kennung, der Zähler leise daneben.
+- **Blätter** liegen auf `bg`, damit Karten sich auch dort abheben, und schließen über einen runden
+  Knopf neben dem Griff (`showHorizontSheet`).
 
 ## Entscheidungen für 0.9.0
 

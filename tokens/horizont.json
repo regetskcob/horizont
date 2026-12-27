@@ -1,6 +1,6 @@
 {
   "_comment": "Horizont, das Designsystem von regetskcob und seinen Projekten. Einzige Quelle der Tokens: die Dokumentation (site/layouts/home.html) und die CSS-Schicht (web/css/tokens.css) lesen sie hier, Generatoren fuer Flutter und Swift sollen es ebenso tun. Farben je light und dark, beide von Hand gesetzt, nie aus einem Seed abgeleitet.",
-  "version": "0.28.0",
+  "version": "0.29.0",
   "color": {
     "neutral": {
       "light": {
@@ -565,6 +565,19 @@
     "row": 8,
     "sheet": 22,
     "title": 22
+  },
+  "lifted": {
+    "_comment": "Gehobene Stufe (nur Flutter, HorizontStyle.lifted): Radien von Karte, Kachel/Feld und Blatt, Tönung leiser Flächen, dazu zwei Schatten in Schwarz: ambient weit und weich, contact schmal unter der Kante (Versatz nach unten, Sigma, Deckkraft).",
+    "card": 20,
+    "tile": 14,
+    "sheet": 28,
+    "tint-alpha": 0.10,
+    "ambient-y": 4,
+    "ambient-sigma": 10,
+    "ambient-alpha": 0.12,
+    "contact-y": 0.5,
+    "contact-sigma": 1.5,
+    "contact-alpha": 0.06
   },
   "line": {
     "hairline": 1,

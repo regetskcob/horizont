@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../colors.dart';
 import '../horizont_theme.dart';
 import '../tokens.g.dart';
+import 'surface.dart';
 
 /// Where the selection line of a [HorizontSelectable] sits: at the start of
 /// a row (lists, trees, sidebars) or under an item (tabs, segments, tiles in
@@ -18,7 +19,7 @@ enum HorizontSelectionEdge {
 /// The selection as Horizont draws it: `accent-tint` behind, 2 px of the
 /// accent at the start (or bottom), never a pill. Unselected the line is
 /// there too, transparent, so rows do not shift when chosen. In the soft
-/// [style] the tint alone marks the choice, without the line.
+/// and lifted [style] the tint alone marks the choice, without the line.
 ///
 /// [selected] goes to screen readers too; the tint is not the only signal.
 ///
@@ -31,7 +32,7 @@ BoxDecoration horizontSelectionDecoration(
   BorderSide divider = BorderSide.none,
   HorizontStyle style = HorizontStyle.standard,
 }) {
-  if (style == HorizontStyle.soft) {
+  if (style != HorizontStyle.standard) {
     return BoxDecoration(
       color: selected ? colors.accentTint : null,
       border: BorderDirectional(bottom: divider),
@@ -160,7 +161,8 @@ class HorizontSelectable extends StatelessWidget {
 /// A card that can be chosen, e.g. one of several plans or vehicles: the
 /// hairline in `line-strong` and radius 10; chosen, 2 px of the accent as
 /// its outline, `accent-tint` as its ground and a tick in the top corner.
-/// The outline is painted over the card, so nothing moves when choosing.
+/// The outline is painted over the card, so nothing moves when choosing. In
+/// the soft and lifted style the tint and the tick alone mark the choice.
 class HorizontSelectableCard extends StatelessWidget {
   /// Creates a choosable card around [child].
   const HorizontSelectableCard({
@@ -191,22 +193,16 @@ class HorizontSelectableCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = HorizontTheme.of(context);
     final c = theme.colors;
-    final radius = BorderRadius.all(
-      Radius.circular(theme.soft ? HzSoft.card : HzRadius.r10),
-    );
     return Semantics(
       button: onTap != null,
       selected: selected,
       label: semanticsLabel,
       excludeSemantics: semanticsLabel != null,
       onTap: semanticsLabel == null ? null : onTap,
-      child: Material(
+      child: HorizontCard(
+        // Standard draws its frame below, over the ink.
+        selected: selected && theme.soft,
         color: selected ? c.accentTint : c.surface,
-        shape: RoundedRectangleBorder(
-          borderRadius: radius,
-          side: BorderSide(color: theme.soft ? c.line : c.lineStrong),
-        ),
-        clipBehavior: Clip.antiAlias,
         child: InkWell(
           onTap: onTap,
           child: Container(
@@ -214,7 +210,7 @@ class HorizontSelectableCard extends StatelessWidget {
             // Soft: the tint and the tick mark the choice, no frame.
             foregroundDecoration: selected && !theme.soft
                 ? BoxDecoration(
-                    borderRadius: radius,
+                    borderRadius: horizontCardRadius(theme),
                     border: Border.all(
                       color: c.accent,
                       width: HzLine.selection,

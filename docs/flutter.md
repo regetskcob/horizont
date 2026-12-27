@@ -162,7 +162,8 @@ ab, ohne dass es entschieden ist.
   Prüfen mit
   `grep -rnE "Colors\.|Color\(0x|BorderRadius\.circular\(|fontSize:" lib --include=*.dart | grep -v lib/theme/`.
 - Elevation 0 überall, `surfaceTintColor: Colors.transparent` (im Theme),
-  keine Schatten, keine Verläufe.
+  keine Verläufe, keine Schatten außer denen der gehobenen Stufe, und die nur
+  über `HorizontCard` oder `horizontCardShape`.
 - Der Zustand trägt immer Wort und Zeichen. Farbe allein ist ein Fehler.
 - Reduzierte Bewegung: `MediaQuery.disableAnimationsOf(context)` setzt alle
   Dauern auf `Duration.zero`.
@@ -218,6 +219,37 @@ baut sie, `style: HorizontStyle.standard` die schärfere. Die Regeln stehen in `
 - **Seitenleiste:** `HorizontSidebar` auf `surface` mit Haarlinie am Ende, Zeilen 8 eingerückt
   mit Radius 8 (`HzSoft.row`), Zeilentext in `text-muted`, Gruppentitel in Mona-Sans-Versalien
   in `text`, kein Lockup im Kopf, der Fuß ohne Linie.
+
+## Gehobene Stufe
+
+Seit 0.29.0 zur Wahl: `buildHorizontTheme(product, brightness, style: HorizontStyle.lifted)`. Die
+Regeln stehen in `CLAUDE.md`, „Gehobene Stufe“. Sie baut auf der weichen auf
+(`HorizontTheme.of(context).soft` ist auch hier wahr, `lifted` nur hier). Knöpfe, Felder, Dialoge,
+Menüs und Blätter folgen aus dem Theme. Die Bausteine dazu folgen der Stufe, sehen also auch in den
+anderen richtig aus:
+
+- **Karte:** `HorizontCard(child:)` statt `Card`, deren Zuschnitt den Schatten abschneiden würde.
+  Inhalt und Welle werden auf die Ecken zugeschnitten, ein Innenabstand gehört in den Inhalt.
+  `selected` tönt, `mark` zeichnet eine Linie mit Bedeutung (Alarm). Für einen Umschalter nimmt man
+  `HorizontSelectableCard`, die meldet die Auswahl auch dem Screenreader.
+- **Eigene Formen:** `horizontCardShape(context, radius:, selected:, mark:)` für eine
+  `ShapeDecoration`, `HzLifted.tile` für Kacheln.
+- **Platz für den Schatten:** Listen und `ClipRect` schneiden ihn ab. Der Seitenrand (16) gehört
+  deshalb in das `padding` der Liste, nicht um sie herum, und zwischen Karten liegen mindestens 12.
+- **Abschnittstitel:** `HorizontSectionHeader` zeigt hier Titel und Zähler statt der Kennung.
+- **Blatt:** `showHorizontSheet(context:, builder:)` statt `showModalBottomSheet`: Griff und
+  `HorizontCloseButton` in einer Zeile, darunter der Inhalt. Listen darin liegen auf einer
+  `HorizontCard`. `HorizontCloseButton` schließt auch schwebende Flächen.
+
+```dart
+HorizontCard(
+  child: Column(
+    children: [
+      for (final (i, row) in rows.indexed) ...[if (i > 0) const Divider(), row],
+    ],
+  ),
+)
+```
 
 ## ThemeExtension
 

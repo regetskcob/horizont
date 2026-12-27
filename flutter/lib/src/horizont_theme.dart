@@ -91,8 +91,12 @@ class HorizontTheme extends ThemeExtension<HorizontTheme> {
   /// (sidebar, selection) draw themselves after it.
   final HorizontStyle style;
 
-  /// Whether [style] is [HorizontStyle.soft].
-  bool get soft => style == HorizontStyle.soft;
+  /// Whether [style] is [HorizontStyle.soft] or [HorizontStyle.lifted],
+  /// which builds on it.
+  bool get soft => style != HorizontStyle.standard;
+
+  /// Whether [style] is [HorizontStyle.lifted].
+  bool get lifted => style == HorizontStyle.lifted;
 
   /// A count next to a label (sidebar row, section head): in the soft
   /// style Mona Sans with tabular figures, so a number in a menu does not
@@ -112,8 +116,18 @@ class HorizontTheme extends ThemeExtension<HorizontTheme> {
   /// the soft style, 6 in the standard one, on touch and with a pointer
   /// alike. Use it for anything that stands in a row with fields and
   /// buttons instead of reading `HzSoft.control` or `HzRadius.r6` directly.
-  BorderRadius get controlRadius =>
-      BorderRadius.all(Radius.circular(soft ? HzSoft.control : HzRadius.r6));
+  ///
+  /// In the lifted style buttons are capsules and this is the radius of the
+  /// fields: 14 on touch; with a pointer (28 high) 14 would make them pills
+  /// too, so it stays 8 there.
+  BorderRadius get controlRadius => BorderRadius.all(
+    Radius.circular(switch (style) {
+      HorizontStyle.standard => HzRadius.r6,
+      HorizontStyle.lifted when density == HorizontDensity.touch =>
+        HzLifted.tile,
+      HorizontStyle.soft || HorizontStyle.lifted => HzSoft.control,
+    }),
+  );
 
   /// Height of a list row for [density].
   double get rowHeight =>

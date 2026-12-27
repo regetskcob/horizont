@@ -14,6 +14,12 @@ enum HorizontStyle {
   /// product has them, its own tinted paper; the selection is the tint
   /// alone. Hierarchy comes from the paper, not from lines.
   soft,
+
+  /// Opt-in since 0.29.0, for Busclear and Kalkar Kompakt: the soft style,
+  /// but cards lift off the page with a soft shadow instead of an outline,
+  /// buttons are capsules and sheets lie on the tint of the page. The one
+  /// exception to „Linien statt Schatten“; see CLAUDE.md, „Gehobene Stufe“.
+  lifted,
 }
 
 /// The semantic colour slots of one product in one brightness: tier 2.
@@ -51,7 +57,7 @@ class HorizontColors {
 
   /// The slots of [product] in [brightness], from the tokens. Embedded in a
   /// [host] (Home Assistant's Ingress), the neutrals are the host's; accent
-  /// and status stay the product's. In the soft [style] the product's own
+  /// and status stay the product's. In the soft and lifted [style] the product's own
   /// soft colours apply, except in a host: there its neutrals keep the say.
   factory HorizontColors.resolve(
     HorizontProduct product,
@@ -67,7 +73,7 @@ class HorizontColors {
         : HzColors.neutralLight;
     final s = dark ? HzColors.statusDark : HzColors.statusLight;
     final a = dark ? product.dark : product.light;
-    final t = style == HorizontStyle.soft && host == null
+    final t = style != HorizontStyle.standard && host == null
         ? (dark ? product.softDark : product.softLight)
         : null;
     return HorizontColors(

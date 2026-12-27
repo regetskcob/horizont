@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'colors.dart';
 import 'horizont_theme.dart';
 import 'tokens.g.dart';
+import 'widgets/surface.dart';
 
 /// The `ThemeData` of [product] in [brightness]: a hand-authored
 /// `ColorScheme` (never `fromSeed`), the text theme of the three voices, the
@@ -26,7 +27,8 @@ import 'tokens.g.dart';
 ///
 /// The [style] is [soft](HorizontStyle.soft) by default since 0.13.0:
 /// rounder corners, quiet outlines, Kennung in Mona Sans. Pass
-/// [standard](HorizontStyle.standard) for the sharper form, see
+/// [standard](HorizontStyle.standard) for the sharper form or
+/// [lifted](HorizontStyle.lifted) for cards with a shadow, see
 /// [HorizontStyle].
 ///
 /// Build it once per brightness at the composition root:
@@ -477,13 +479,87 @@ ThemeData buildHorizontTheme(
       radius: const Radius.circular(HzRadius.r2),
     ),
   );
-  return switch (style) {
-    HorizontStyle.standard => theme,
-    HorizontStyle.soft => _soften(
-      theme,
-      HorizontColors.resolve(product, brightness, host: host, style: style),
+  if (style == HorizontStyle.standard) return theme;
+  final soft = _soften(
+    theme,
+    HorizontColors.resolve(product, brightness, host: host, style: style),
+  );
+  return style == HorizontStyle.lifted ? _lift(soft) : soft;
+}
+
+/// [base], already soft, in the lifted style: what floats has a shadow,
+/// buttons are capsules, sheets lie on the tint of the page.
+ThemeData _lift(ThemeData base) {
+  final horizont = base.extension<HorizontTheme>()!;
+  final c = horizont.colors;
+  const capsule = WidgetStatePropertyAll<OutlinedBorder>(StadiumBorder());
+  final floating = HorizontLiftedBorder(
+    borderRadius: const BorderRadius.all(Radius.circular(HzLifted.card)),
+    side: horizontLiftedEdge(c, base.brightness),
+  );
+  InputBorder? field(InputBorder? border) => border is OutlineInputBorder
+      ? border.copyWith(borderRadius: horizont.controlRadius)
+      : border;
+  final input = base.inputDecorationTheme;
+  final fields = input.copyWith(
+    border: field(input.border),
+    enabledBorder: field(input.enabledBorder),
+    focusedBorder: field(input.focusedBorder),
+    errorBorder: field(input.errorBorder),
+    focusedErrorBorder: field(input.focusedErrorBorder),
+    disabledBorder: field(input.disabledBorder),
+  );
+  return base.copyWith(
+    cardTheme: base.cardTheme.copyWith(shape: floating),
+    popupMenuTheme: base.popupMenuTheme.copyWith(shape: floating),
+    dialogTheme: base.dialogTheme.copyWith(shape: floating),
+    filledButtonTheme: FilledButtonThemeData(
+      style: base.filledButtonTheme.style?.copyWith(shape: capsule),
     ),
-  };
+    textButtonTheme: TextButtonThemeData(
+      style: base.textButtonTheme.style?.copyWith(shape: capsule),
+    ),
+    segmentedButtonTheme: SegmentedButtonThemeData(
+      style: base.segmentedButtonTheme.style?.copyWith(shape: capsule),
+    ),
+    // The quiet button is a tinted capsule; the tint is translucent, so it
+    // shows on a tinted ground as well.
+    outlinedButtonTheme: OutlinedButtonThemeData(
+      style: base.outlinedButtonTheme.style?.copyWith(
+        shape: capsule,
+        backgroundColor: WidgetStateProperty.resolveWith(
+          (s) => s.contains(WidgetState.disabled)
+              ? c.sunken
+              : c.accentText.withValues(alpha: HzLifted.tintAlpha),
+        ),
+        foregroundColor: WidgetStateProperty.resolveWith(
+          (s) => s.contains(WidgetState.disabled) ? c.textFaint : c.text,
+        ),
+        side: const WidgetStatePropertyAll(BorderSide.none),
+      ),
+    ),
+    floatingActionButtonTheme: base.floatingActionButtonTheme.copyWith(
+      shape: const StadiumBorder(),
+    ),
+    snackBarTheme: base.snackBarTheme.copyWith(
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.all(Radius.circular(HzLifted.tile)),
+      ),
+    ),
+    inputDecorationTheme: fields,
+    dropdownMenuTheme: base.dropdownMenuTheme.copyWith(
+      inputDecorationTheme: fields,
+    ),
+    // The tint of the page, so cards lift off here as well.
+    bottomSheetTheme: base.bottomSheetTheme.copyWith(
+      backgroundColor: c.bg,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(HzLifted.sheet),
+        ),
+      ),
+    ),
+  );
 }
 
 /// [base] in the soft style: rounder corners, quiet outlines, [c] on the
