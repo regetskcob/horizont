@@ -4,6 +4,28 @@ Jede Version gilt zugleich für Tokens (`tokens/horizont.json`), das
 Flutter-Paket (`flutter/pubspec.yaml`) und den Git-Tag. Apps und Seiten hängen
 an einem Tag; unter „Heben“ steht, was beim Wechsel zu tun ist.
 
+## 0.29.0
+
+### Neu
+
+- **Gehobene Stufe** (`HorizontStyle.lifted`, nur Flutter, zur Wahl): Karten, Dialoge und Menüs mit
+  weichem Schatten statt Umriss, Kapsel-Knöpfe, Blätter auf dem Seitengrund, Abschnittstitel in
+  `accent-text`. Sie baut auf der weichen Stufe auf, die in Apps die Vorgabe bleibt. Werte unter
+  `lifted` in den Tokens (`HzLifted`).
+- **`HorizontCard`** und `horizontCardShape`, `horizontCardRadius`, `HorizontLiftedBorder`: eine
+  Karte, die der Stufe des Themes folgt, mit `selected` und `mark`.
+- **`showHorizontSheet`** und **`HorizontCloseButton`:** ein Blatt mit Griff und rundem
+  Schließen-Knopf in einer Zeile, in jeder Stufe.
+- Die Beispiel-App schaltet zwischen den Stufen um und zeigt eine Seite „Flächen“.
+
+### Heben
+
+- **Alle Apps:** nur den Tag, an der weichen und der Standardstufe ändert sich nichts. Wer selbst
+  über `HorizontStyle` mit `switch` verzweigt, ergänzt `lifted`.
+- **Busclear, Kalkar Kompakt:** `style: HorizontStyle.lifted` setzen und die eigenen Fassungen von
+  Karte, Blatt, Schließen-Knopf und Abschnittstitel durch die des Pakets ersetzen. Felder haben mit
+  Zeiger Radius 8, auf Touch 14.
+
 ## 0.28.0
 
 ### Geändert

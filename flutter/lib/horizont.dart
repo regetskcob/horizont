@@ -25,6 +25,7 @@ export 'src/tokens.g.dart'
         HzColors,
         HzFont,
         HzIconSize,
+        HzLifted,
         HzLine,
         HzMotion,
         HzRadius,
@@ -47,6 +48,8 @@ export 'src/widgets/mark.dart';
 export 'src/widgets/metric.dart';
 export 'src/widgets/navigation.dart';
 export 'src/widgets/selection.dart';
+export 'src/widgets/sheet.dart';
 export 'src/widgets/status.dart';
+export 'src/widgets/surface.dart';
 export 'src/widgets/title.dart';
 export 'src/widgets/wizard.dart';

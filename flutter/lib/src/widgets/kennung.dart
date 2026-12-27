@@ -76,6 +76,9 @@ class Kennung extends StatelessWidget {
 /// at the end, [collapsed] goes to screen readers as expanded or not. Trees
 /// disclose differently: `chevron_right` folded, `expand_more` open, at the
 /// start of the row.
+///
+/// In the lifted style the title is no Kennung but a small heading in
+/// `accent-text`, the count quiet beside it.
 class HorizontSectionHeader extends StatelessWidget {
   /// Creates a section head for [title].
   const HorizontSectionHeader(
@@ -118,7 +121,11 @@ class HorizontSectionHeader extends StatelessWidget {
       padding: padding,
       child: Row(
         children: [
-          Expanded(child: Kennung(title, count: count, oneLine: true)),
+          Expanded(
+            child: HorizontTheme.of(context).lifted
+                ? _LiftedTitle(title, count: count)
+                : Kennung(title, count: count, oneLine: true),
+          ),
           ?trailing,
           if (onToggle != null)
             ExcludeSemantics(
@@ -151,6 +158,32 @@ class HorizontSectionHeader extends StatelessWidget {
             child: head,
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// The title of a section in the lifted style. It may wrap: a heading is
+/// read, not scanned like a Kennung.
+class _LiftedTitle extends StatelessWidget {
+  const _LiftedTitle(this.title, {this.count});
+
+  final String title;
+  final int? count;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = HorizontTheme.of(context);
+    return Semantics(
+      header: true,
+      child: Text.rich(
+        TextSpan(
+          text: title,
+          children: [
+            if (count != null) TextSpan(text: '  $count', style: theme.count),
+          ],
+        ),
+        style: horizontTextStyle(HzType.title3, theme.colors.accentText),
       ),
     );
   }

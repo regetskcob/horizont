@@ -10,7 +10,7 @@ import 'package:flutter/widgets.dart';
 import 'glyph.dart';
 
 /// Version of the tokens this file was generated from.
-const String horizontTokensVersion = '0.28.0';
+const String horizontTokensVersion = '0.29.0';
 
 /// The neutral colours of one brightness.
 @immutable
@@ -573,6 +573,30 @@ abstract final class HzSoft {
   static const double sheet = 22.0;
   /// 22
   static const double title = 22.0;
+}
+
+/// The lifted style (`HorizontStyle.lifted`): radii of cards, of tiles and fields, and of sheets, the opacity of quiet tinted grounds, and the two shadows in black (offset down, sigma, opacity).
+abstract final class HzLifted {
+  /// 20
+  static const double card = 20.0;
+  /// 14
+  static const double tile = 14.0;
+  /// 28
+  static const double sheet = 28.0;
+  /// 0.1
+  static const double tintAlpha = 0.1;
+  /// 4
+  static const double ambientY = 4.0;
+  /// 10
+  static const double ambientSigma = 10.0;
+  /// 0.12
+  static const double ambientAlpha = 0.12;
+  /// 0.5
+  static const double contactY = 0.5;
+  /// 1.5
+  static const double contactSigma = 1.5;
+  /// 0.06
+  static const double contactAlpha = 0.06;
 }
 
 /// Line widths.

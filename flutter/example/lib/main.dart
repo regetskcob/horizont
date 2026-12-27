@@ -3,13 +3,15 @@ import 'package:horizont/horizont.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'showcase.dart';
+import 'surfaces.dart';
 
 void main() {
   registerHorizontLicenses();
   runApp(const ExampleApp());
 }
 
-/// Switches product, brightness and density from the top of the window.
+/// Switches product, brightness, density, style and screen from the top of
+/// the window.
 class ExampleApp extends StatefulWidget {
   const ExampleApp({super.key});
 
@@ -21,6 +23,8 @@ class _ExampleAppState extends State<ExampleApp> {
   HorizontProduct _product = HorizontProduct.jagdaufseher;
   ThemeMode _mode = ThemeMode.light;
   HorizontDensity _density = HorizontDensity.forPlatform(defaultTargetPlatform);
+  HorizontStyle _style = HorizontStyle.soft;
+  bool _surfaces = false;
 
   @override
   Widget build(BuildContext context) {
@@ -29,11 +33,17 @@ class _ExampleAppState extends State<ExampleApp> {
       debugShowCheckedModeBanner: false,
       themeMode: _mode,
       themeAnimationStyle: AnimationStyle.noAnimation,
-      theme: buildHorizontTheme(_product, Brightness.light, density: _density),
+      theme: buildHorizontTheme(
+        _product,
+        Brightness.light,
+        density: _density,
+        style: _style,
+      ),
       darkTheme: buildHorizontTheme(
         _product,
         Brightness.dark,
         density: _density,
+        style: _style,
       ),
       home: Builder(
         builder: (context) {
@@ -96,12 +106,45 @@ class _ExampleAppState extends State<ExampleApp> {
                           onSelectionChanged: (s) =>
                               setState(() => _density = s.first),
                         ),
+                        SegmentedButton<HorizontStyle>(
+                          segments: const [
+                            ButtonSegment(
+                              value: HorizontStyle.standard,
+                              label: Text('Standard'),
+                            ),
+                            ButtonSegment(
+                              value: HorizontStyle.soft,
+                              label: Text('Weich'),
+                            ),
+                            ButtonSegment(
+                              value: HorizontStyle.lifted,
+                              label: Text('Gehoben'),
+                            ),
+                          ],
+                          selected: {_style},
+                          showSelectedIcon: false,
+                          onSelectionChanged: (s) =>
+                              setState(() => _style = s.first),
+                        ),
+                        SegmentedButton<bool>(
+                          segments: const [
+                            ButtonSegment(
+                              value: false,
+                              label: Text('Bildschirm'),
+                            ),
+                            ButtonSegment(value: true, label: Text('Flächen')),
+                          ],
+                          selected: {_surfaces},
+                          showSelectedIcon: false,
+                          onSelectionChanged: (s) =>
+                              setState(() => _surfaces = s.first),
+                        ),
                       ],
                     ),
                   ),
                 ),
               ),
-              const Expanded(child: Showcase()),
+              Expanded(child: _surfaces ? const Surfaces() : const Showcase()),
             ],
           );
         },

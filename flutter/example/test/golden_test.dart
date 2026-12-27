@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:horizont/horizont.dart';
 import 'package:horizont/testing.dart';
 import 'package:horizont_example/showcase.dart';
+import 'package:horizont_example/surfaces.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
@@ -149,6 +150,42 @@ void main() {
       await expectLater(
         find.byType(Showcase),
         matchesGoldenFile('goldens/$name.png'),
+      );
+    });
+  }
+
+  // Cards, buttons and a sheet, lifted and as they are in the soft style.
+  for (final (style, brightness) in [
+    (HorizontStyle.lifted, Brightness.light),
+    (HorizontStyle.lifted, Brightness.dark),
+    (HorizontStyle.soft, Brightness.light),
+  ]) {
+    final name = 'surfaces_${brightness.name}_${style.name}';
+    testWidgets(name, (tester) async {
+      tester.view.physicalSize = const Size(393, 852) * 2;
+      tester.view.devicePixelRatio = 2;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(
+        MaterialApp(
+          debugShowCheckedModeBanner: false,
+          theme: buildHorizontTheme(
+            HorizontProduct.kalkarKompakt,
+            brightness,
+            style: style,
+          ),
+          home: const Surfaces(),
+        ),
+      );
+      await expectLater(
+        find.byType(MaterialApp),
+        matchesGoldenFile('goldens/$name.png'),
+      );
+      if (style != HorizontStyle.lifted) return;
+      await tester.tap(find.text('Ortsteil wählen'));
+      await tester.pumpAndSettle();
+      await expectLater(
+        find.byType(MaterialApp),
+        matchesGoldenFile('goldens/${name}_sheet.png'),
       );
     });
   }
